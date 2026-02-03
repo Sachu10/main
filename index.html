@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My chunjathriii ❤️ | Valentine's Day</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        /* ===== MAIN CONTAINER ===== */
+        .valentine-container {
+            width: 100%;
+            max-width: 450px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* ===== HEADER ===== */
+        .valentine-header {
+            background: linear-gradient(to right, #ff6b8b, #ff8fab);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .header-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        /* ===== CONTENT AREA ===== */
+        .valentine-content {
+            flex: 1;
+            overflow-y: auto;
+            background: #fff9fb;
+            position: relative;
+        }
+        
+        /* ===== SCREEN STYLES ===== */
+        .screen {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            padding: 25px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .screen.active {
+            display: flex;
+        }
+        
+        /* ===== WELCOME SCREEN ===== */
+        .welcome-content {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+        
+        .heart-animation {
+            font-size: 4rem;
+            color: #ff6b8b;
+            margin-bottom: 25px;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        .screen-title {
+            font-size: 2rem;
+            color: #ff6b8b;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .screen-text {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 350px;
+        }
+        
+        .action-button {
+            background: linear-gradient(to right, #ff6b8b, #ff8fab);
+            color: white;
+            border: none;
+            padding: 16px 50px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(255, 107, 139, 0.3);
+            margin-top: 20px;
+        }
+        
+        .action-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(255, 107, 139, 0.4);
+        }
+        
+        .action-button:active {
+            transform: translateY(-2px);
+        }
+        
+        /* ===== GIFTS SCREEN ===== */
+        .gifts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .gift-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gift-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, #ff6b8b, #ff8fab);
+        }
+        
+        .gift-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            border-color: #ff6b8b;
+        }
+        
+        .gift-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+        
+        .gift-card:nth-child(1) .gift-icon { color: #ff6b8b; }
+        .gift-card:nth-child(2) .gift-icon { color: #ff8e00; }
+        .gift-card:nth-child(3) .gift-icon { color: #e91e63; }
+        
+        .gift-name {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 6px;
+        }
+        
+        .gift-desc {
+            font-size: 0.8rem;
+            color: #777;
+            text-align: center;
+        }
+        
+        /* ===== GALLERY SECTION ===== */
+        .gallery-section {
+            margin: 30px 0;
+        }
+        
+        .gallery-title {
+            text-align: center;
+            color: #ff6b8b;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 120px;
+            background: linear-gradient(45deg, #ffafcc, #ffc3a0);
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+        
+        /* ===== QUIZ SCREENS ===== */
+        .quiz-question {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 25px;
+            text-align: center;
+            line-height: 1.5;
+        }
+        
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        
+        .quiz-option {
+            background: white;
+            border: 2px solid #ffafcc;
+            border-radius: 15px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        .quiz-option:hover {
+            background: rgba(255, 107, 139, 0.1);
+            border-color: #ff6b8b;
+            transform: translateX(5px);
+        }
+        
+        .quiz-option.selected {
+            background: rgba(255, 107, 139, 0.15);
+            border-color: #ff6b8b;
+            color: #ff6b8b;
+            font-weight: 600;
+        }
+        
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+        }
+        
+        .nav-button {
+            background: #ff6b8b;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .nav-button:hover {
+            background: #ff5577;
+            transform: translateY(-3px);
+        }
+        
+        .nav-button.back {
+            background: #aaa;
+        }
+        
+        /* ===== LETTER SCREEN ===== */
+        .letter-content {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            line-height: 1.7;
+            margin-bottom: 25px;
+            border-left: 5px solid #ff6b8b;
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .letter-content p {
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+            color: #444;
+        }
+        
+        .letter-signature {
+            text-align: right;
+            margin-top: 25px;
+            color: #ff6b8b;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        /* ===== PROPOSAL SCREENS ===== */
+        .proposal-content {
+            text-align: center;
+            background: linear-gradient(135deg, #ffafcc, #ff8eab);
+            border-radius: 25px;
+            padding: 35px 25px;
+            color: white;
+            box-shadow: 0 15px 30px rgba(255, 107, 139, 0.3);
+            margin-top: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .proposal-heart {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        .proposal-text {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+        
+        .proposal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .proposal-button {
+            padding: 16px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .proposal-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .proposal-button.yes {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .proposal-button.no {
+            background: #f44336;
+            color: white;
+        }
+        
+        /* ===== RESULT SCREENS ===== */
+        .result-content {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+        
+        .result-text {
+            font-size: 1.7rem;
+            color: #ff6b8b;
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+        
+        .result-message {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 35px;
+            max-width: 400px;
+        }
+        
+        /* ===== FOOTER ===== */
+        .valentine-footer {
+            text-align: center;
+            padding: 15px;
+            background: #fff0f5;
+            color: #ff6b8b;
+            font-size: 0.9rem;
+            border-top: 1px solid #ffd6e0;
+        }
+        
+        /* ===== ANIMATIONS ===== */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.1); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 480px) {
+            .valentine-container {
+                height: 95vh;
+                border-radius: 20px;
+            }
+            
+            .gifts-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .proposal-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .proposal-button {
+                width: 100%;
+            }
+            
+            .nav-button {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* ===== UTILITY CLASSES ===== */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-auto {
+            margin-top: auto;
+        }
+        
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        /* ===== FLOATING HEARTS ===== */
+        .floating-heart {
+            position: fixed;
+            font-size: 20px;
+            color: #ff6b8b;
+            opacity: 0;
+            pointer-events: none;
+            z-index: -1;
+            animation: floatUp 4s linear forwards;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Valentine Container -->
+    <div class="valentine-container">
+        <!-- Header -->
+        <div class="valentine-header">
+            <h1 class="header-title">For My chunthariii💕</h1>
+            <p class="header-subtitle">A Special Valentine's Gift Just Fr u Kunju </p>
+        </div>
+        
+        <!-- Content Area -->
+        <div class="valentine-content" id="content">
+            <!-- Welcome Screen -->
+            <div class="screen active" id="welcome-screen">
+                <div class="welcome-content">
+                    <div class="heart-animation">💖</div>
+                    <h2 class="screen-title">My Chunthariii ,</h2>
+                    <p class="screen-text">
+                        This Valentine's Day, I wanted to create something special just for u. 
+                        I've prepared a few gifts that express how much u mean to me.
+                    </p>
+                    <p class="screen-text">
+                        Are u ready to see what I've prepared for u, my love?
+                    </p>
+                    <button class="action-button" id="start-btn">Open ur Gift 💝</button>
+                </div>
+            </div>
+            
+            <!-- Gifts Screen -->
+            <div class="screen" id="gifts-screen">
+                <h2 class="screen-title text-center">Choose ur Gift, My Love 💖</h2>
+                <p class="screen-text text-center mb-20">
+                    I've prepared 3 special gifts fr u. Each one is a piece of my heart.
+                </p>
+                
+                <!-- Gifts Grid -->
+                <div class="gifts-grid">
+                    <div class="gift-card" data-gift="quiz">
+                        <div class="gift-icon">❓</div>
+                        <div class="gift-name">Relationship Quiz</div>
+                        <div class="gift-desc">A fun quiz about us</div>
+                    </div>
+                    
+                    <div class="gift-card" data-gift="letter">
+                        <div class="gift-icon">💌</div>
+                        <div class="gift-name">Love Letter</div>
+                        <div class="gift-desc">Words from my heart</div>
+                    </div>
+                    
+                    <div class="gift-card" data-gift="proposal">
+                        <div class="gift-icon">💍</div>
+                        <div class="gift-name">Special Question</div>
+                        <div class="gift-desc">The most important one</div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Section -->
+                <div class="gallery-section">
+                    <h3 class="gallery-title">Our Beautiful Memories 💕</h3>
+                    <div class="gallery-grid">
+                        <div class="gallery-item">
+                            <img src="a.jpeg">
+                            <div class="gallery-caption">Our First Date</div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="b.jpeg">
+                            <div class="gallery-caption">Special Moments</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-auto" style="color: #888; font-size: 0.9rem;">
+                    Pick any gift you'd like first, my love ❤️
+                </div>
+            </div>
+            
+            <!-- Quiz Screen 1 -->
+            <div class="screen" id="quiz-1-screen">
+                <h2 class="screen-title text-center">Our Love Quiz 💑</h2>
+                <div class="quiz-question">What is my favorite thing about u ?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-answer="smile">Ur Booboo</div>
+                    <div class="quiz-option" data-answer="heart">Ur shundii</div>
+                    <div class="quiz-option" data-answer="everything">Everything</div>
+                </div>
+                <div class="quiz-navigation">
+                    <button class="nav-button back" data-back="gifts">← Back to Gifts</button>
+                    <button class="nav-button" data-next="quiz-2">Next Question →</button>
+                </div>
+            </div>
+            
+            <!-- Quiz Screen 2 -->
+            <div class="screen" id="quiz-2-screen">
+                <h2 class="screen-title text-center">Our Love Quiz 💑</h2>
+                <div class="quiz-question">What do I love most about our relationship?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-answer="laughs">Our stupidity</div>
+                    <div class="quiz-option" data-answer="connection">Ur stupidity</div>
+                    <div class="quiz-option" data-answer="future">Everything</div>
+                </div>
+                <div class="quiz-navigation">
+                    <button class="nav-button back" data-back="quiz-1">← Previous</button>
+                    <button class="nav-button" data-next="quiz-result">See Results 💖</button>
+                </div>
+            </div>
+            
+            <!-- Quiz Result Screen -->
+            <div class="screen" id="quiz-result-screen">
+                <div class="result-content">
+                    <div class="heart-animation">🥰</div>
+                    <h2 class="result-text">Perfect Score! U Know Me So Well!</h2>
+                    <p class="result-message">
+                        Of course u got all the answers right, because our love is written in the stars. 
+                        Every moment with u feels like a perfect answer.
+                    </p>
+                    <button class="action-button" data-back="gifts">Back to Gifts 💝</button>
+                </div>
+            </div>
+            
+            <!-- Letter Screen -->
+            <div class="screen" id="letter-screen">
+                <h2 class="screen-title text-center">A Letter For You 💕</h2>
+                <div class="letter-content">
+                    <p><strong>My Dearest kunjuuu,</strong></p>
+                    <p>We fight, we act stubborn, we miss each other like idiots…</p>
+                    <p>U try to stay mad, but I know that look.</p>
+                    <p>I know exactly how to push ur buttons when u r with me and u love that I do buz it’s always been us.</p>
+                    <p>This stupid, messy, sexy, beautiful thing we have?</p>
+                    <p>Yeah… I drive u crazy on purpose.</p>
+                    <p>But only buz u r the one I never stop choosing.</p>
+                    <div class="letter-signature">
+                        Forever urs,<br>
+                        U Monkey Face❤️
+                    </div>
+                </div>
+                <div class="quiz-navigation">
+                    <button class="nav-button back" data-back="gifts">← Back to Gifts</button>
+                </div>
+            </div>
+            
+            <!-- Proposal Screen -->
+            <div class="screen" id="proposal-screen">
+                <h2 class="screen-title text-center">My Heart's Question 💖</h2>
+                <div class="proposal-content">
+                    <div class="proposal-heart">💝</div>
+                    <div class="proposal-text" id="proposal-text">
+                        My love, every day with u is a blessing.<br>
+                        U are my happiness, my funny shape, my everything.<br><br>
+                        Will u be my Valentine, today and every day?<br>
+                        Will u be mine forever? 😍
+                    </div>
+                    <div class="proposal-buttons">
+                        <button class="proposal-button yes" data-answer="yes">YES! 💖</button>
+                        <button class="proposal-button no" data-answer="no">No 😢</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Proposal Yes Result -->
+            <div class="screen" id="proposal-yes-screen">
+                <div class="result-content">
+                    <div class="heart-animation">💕</div>
+                    <h2 class="result-text">You've Made Me The Happiest! 💖</h2>
+                    <p class="result-message">
+                        My chuntharii, you've just said yes to forever with me! 
+                        I promise to love u more with each passing day, to cherish u, 
+                        to stand by u through everything life brings our way.
+                    </p>
+                    <p class="result-message">
+                        Adv Hpy Valentine's Day, my love! This is just the beginning of our beautiful forever.
+                    </p>
+                    <button class="action-button" data-back="gifts">Back to Gifts 💝</button>
+                </div>
+            </div>
+            
+            <!-- Proposal No Follow-up -->
+            <div class="screen" id="proposal-no-screen">
+                <h2 class="screen-title text-center">Please Reconsider 💔</h2>
+                <div class="proposal-content">
+                    <div class="proposal-heart">😭</div>
+                    <div class="proposal-text">
+                        R u absolutely sure?<br><br>
+                        My world revolves around u. U are the reason I smile, 
+                        the reason I strive to be better every day.<br><br>
+                        Life is an incredible journey, and I can't imagine spending 
+                        a single second of it without u by my side.
+                    </div>
+                    <div class="proposal-buttons">
+                        <button class="proposal-button yes" data-answer="definitely-yes">YES, I'LL BE URS! 💖</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="valentine-footer">
+            Made with all my love fr u, today and always ❤️
+        </div>
+    </div>
+
+    <script>
+        // ===== STATE MANAGEMENT =====
+        const state = {
+            currentScreen: 'welcome',
+            quizAnswers: [],
+            navigationHistory: []
+        };
+
+        // ===== SCREEN MANAGEMENT =====
+        const screens = {
+            'welcome': document.getElementById('welcome-screen'),
+            'gifts': document.getElementById('gifts-screen'),
+            'quiz-1': document.getElementById('quiz-1-screen'),
+            'quiz-2': document.getElementById('quiz-2-screen'),
+            'quiz-result': document.getElementById('quiz-result-screen'),
+            'letter': document.getElementById('letter-screen'),
+            'proposal': document.getElementById('proposal-screen'),
+            'proposal-yes': document.getElementById('proposal-yes-screen'),
+            'proposal-no': document.getElementById('proposal-no-screen')
+        };
+
+        // ===== UTILITY FUNCTIONS =====
+        function showScreen(screenId) {
+            // Validate screen exists
+            if (!screens[screenId]) {
+                console.error(`Screen ${screenId} not found`);
+                return;
+            }
+            
+            // Add to navigation history if not going back
+            if (screenId !== state.currentScreen) {
+                state.navigationHistory.push(state.currentScreen);
+            }
+            
+            // Hide all screens
+            Object.values(screens).forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            // Show requested screen
+            screens[screenId].classList.add('active');
+            state.currentScreen = screenId;
+            
+            // Update proposal text rotation
+            if (screenId === 'proposal') {
+                rotateProposalText();
+            }
+            
+            // Create floating hearts on proposal screens
+            if (screenId === 'proposal' || screenId === 'proposal-yes') {
+                startFloatingHearts();
+            } else {
+                stopFloatingHearts();
+            }
+        }
+
+        function goBack() {
+            if (state.navigationHistory.length > 0) {
+                const previousScreen = state.navigationHistory.pop();
+                showScreen(previousScreen);
+            } else {
+                showScreen('welcome');
+            }
+        }
+
+        function resetQuiz() {
+            state.quizAnswers = [];
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+        }
+
+        // ===== PROPOSAL TEXT ROTATION =====
+        const proposalMessages = [
+            "My chunthariii, every day with u is a blessing. U r my happiness, my fun space, my everything. Will u be my Valentine, today and every day? Will u be mine forever? 😍",
+            "From the moment I met u, I knew u were special. You've become my best friend, my confidant, and the love of my life. Will u continue this beautiful journey with me forever? 💕",
+            "U are the missing piece I never knew I was searching fr. With u, I've found a love that completes me. Will u be mine, not just today, but fr all our tomorrows? ❤️"
+        ];
+
+        let proposalTextIndex = 0;
+        const proposalTextElement = document.getElementById('proposal-text');
+        let proposalRotationInterval;
+
+        function rotateProposalText() {
+            if (proposalRotationInterval) clearInterval(proposalRotationInterval);
+            
+            proposalTextElement.textContent = proposalMessages[proposalTextIndex];
+            
+            proposalRotationInterval = setInterval(() => {
+                proposalTextIndex = (proposalTextIndex + 1) % proposalMessages.length;
+                proposalTextElement.textContent = proposalMessages[proposalTextIndex];
+            }, 8000);
+        }
+
+        // ===== FLOATING HEARTS =====
+        let heartsInterval;
+        const hearts = ['💖', '💕', '❤️', '💗', '💓'];
+
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            
+            document.body.appendChild(heart);
+            
+            // Remove heart after animation completes
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.parentNode.removeChild(heart);
+                }
+            }, 4000);
+        }
+
+        function startFloatingHearts() {
+            if (heartsInterval) clearInterval(heartsInterval);
+            heartsInterval = setInterval(createFloatingHeart, 500);
+        }
+
+        function stopFloatingHearts() {
+            if (heartsInterval) {
+                clearInterval(heartsInterval);
+                heartsInterval = null;
+            }
+        }
+
+        // ===== EVENT HANDLERS =====
+        function handleGiftSelection(giftType) {
+            switch(giftType) {
+                case 'quiz':
+                    resetQuiz();
+                    showScreen('quiz-1');
+                    break;
+                case 'letter':
+                    showScreen('letter');
+                    break;
+                case 'proposal':
+                    showScreen('proposal');
+                    break;
+            }
+        }
+
+        function handleQuizAnswer(answer) {
+            state.quizAnswers.push(answer);
+            
+            const selectedOption = event.target.closest('.quiz-option');
+            if (selectedOption) {
+                const options = selectedOption.parentElement.querySelectorAll('.quiz-option');
+                options.forEach(opt => opt.classList.remove('selected'));
+                selectedOption.classList.add('selected');
+            }
+        }
+
+        function handleProposalAnswer(answer) {
+            if (answer === 'yes' || answer === 'definitely-yes') {
+                showScreen('proposal-yes');
+            } else if (answer === 'no') {
+                showScreen('proposal-no');
+            }
+        }
+
+        // ===== EVENT LISTENERS =====
+        document.addEventListener('DOMContentLoaded', () => {
+            // Start button
+            document.getElementById('start-btn').addEventListener('click', () => {
+                showScreen('gifts');
+            });
+            
+            // Gift cards
+            document.querySelectorAll('.gift-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    const giftType = e.currentTarget.dataset.gift;
+                    handleGiftSelection(giftType);
+                });
+            });
+            
+            // Quiz options
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.addEventListener('click', (e) => {
+                    const answer = e.currentTarget.dataset.answer;
+                    handleQuizAnswer(answer);
+                });
+            });
+            
+            // Navigation buttons
+            document.querySelectorAll('.nav-button:not(.back)').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const nextScreen = e.currentTarget.dataset.next;
+                    if (nextScreen) {
+                        showScreen(nextScreen);
+                    }
+                });
+            });
+            
+            // Back buttons
+            document.querySelectorAll('.nav-button.back').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const targetScreen = e.currentTarget.dataset.back;
+                    if (targetScreen) {
+                        showScreen(targetScreen);
+                    } else {
+                        goBack();
+                    }
+                });
+            });
+            
+            // Action buttons with back functionality
+            document.querySelectorAll('.action-button[data-back]').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const targetScreen = e.currentTarget.dataset.back;
+                    showScreen(targetScreen);
+                });
+            });
+            
+            // Proposal buttons
+            document.querySelectorAll('.proposal-button').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const answer = e.currentTarget.dataset.answer;
+                    handleProposalAnswer(answer);
+                });
+            });
+            
+            // Prevent default behavior for all buttons
+            document.querySelectorAll('button').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    if (button.type === 'button') {
+                        e.preventDefault();
+                    }
+                });
+            });
+        });
+
+        // ===== ERROR HANDLING =====
+        window.addEventListener('error', (e) => {
+            console.error('Error:', e.error);
+            // Fallback to welcome screen on critical errors
+            showScreen('welcome');
+        });
+
+        // ===== INITIALIZE =====
+        showScreen('welcome');
+    </script>
+</body>
+</html>
